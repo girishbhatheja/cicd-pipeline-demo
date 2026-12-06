@@ -1,0 +1,8 @@
+.git
+.github
+tests
+helm
+jenkins
+*.md
+.venv
+__pycache__

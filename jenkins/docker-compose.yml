@@ -1,0 +1,19 @@
+# Local Jenkins: cp .env.example .env, fill it in, then `docker compose up -d --build`
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    # Local demo only: root lets the controller use the host Docker socket.
+    # In production use dedicated build agents (Kubernetes plugin) instead.
+    user: root
+    ports:
+      - "8081:8080"
+    env_file: .env
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ./casc.yaml:/var/jenkins_home/casc.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
